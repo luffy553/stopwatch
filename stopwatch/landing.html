@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Stopwatch — Light / Dark Prototype</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app" id="app">
+    <header class="header">
+      <div class="brand">
+       
+        <svg class="hero" viewBox="0 0 128 128" width="56" height="56" aria-hidden="true">
+          <defs>
+            <linearGradient id="g" x1="0" x2="1">
+              <stop offset="0" stop-color="#4fd1c5" />
+              <stop offset="1" stop-color="#2b6cb0" />
+            </linearGradient>
+          </defs>
+          <circle cx="64" cy="68" r="42" fill="url(#g)" opacity="0.18"/>
+          <g fill="currentColor">
+            <path d="M88 28a2 2 0 0 1-2 2h-6v6a2 2 0 0 1-4 0v-6H54v6a2 2 0 0 1-4 0v-6h-6a2 2 0 0 1 0-4h6v-4a2 2 0 0 1 4 0v4h22v-4a2 2 0 0 1 4 0v4h6a2 2 0 0 1 2 2z"/>
+            <path d="M64 42a26 26 0 1 0 0 52 26 26 0 0 0 0-52zm2 13v16.586l10.293 10.294a1 1 0 0 1-1.414 1.414L64 73.414V55a1 1 0 1 1 2 0z"/>
+          </g>
+        </svg>
+        <div class="title-wrap">
+          <h1 class="title">Stopwatch</h1>
+          <p class="subtitle">Accurate, simple, and theme-aware</p>
+        </div>
+      </div>
+
+      <div class="controls-top">
+        <button id="themeToggle" class="btn icon-btn" aria-pressed="false" title="Toggle dark mode">
+          <span class="sr-only">Toggle dark mode</span>
+          <svg class="icon-sun" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+            <path d="M6.76 4.84l-1.8-1.79-1.41 1.41 1.79 1.8 1.42-1.42zM1 13h3v-2H1v2zm10-9h2V1h-2v3zm7.45 2.05l1.79-1.8-1.41-1.41-1.8 1.79 1.42 1.42zM17 13h3v-2h-3v2zM12 6a6 6 0 0 0 0 12 6 6 0 0 0 0-12zm0 14h2v-3h-2v3zM4.2 18.36l1.79-1.8-1.42-1.42-1.79 1.8 1.42 1.42zM20.24 19.16l1.42-1.42-1.79-1.8-1.42 1.42 1.79 1.8z" fill="currentColor"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <main class="main">
+      <section class="stopwatch-card" role="region" aria-labelledby="stopwatchLabel">
+        <div class="display" id="timeDisplay" aria-live="polite" aria-atomic="true">00:00.00</div>
+
+        <div class="action-row">
+          <button id="startPause" class="btn primary" aria-pressed="false">Start</button>
+          <div class="small-actions">
+            <button id="lapBtn" class="btn" disabled>Lap</button>
+            <button id="resetBtn" class="btn" disabled>Reset</button>
+          </div>
+        </div>
+
+        <div class="hint">
+          <small>Space — Start/Pause · L — Lap · R — Reset</small>
+        </div>
+      </section>
+
+      <aside class="laps" aria-label="Lap times">
+        <h2 id="stopwatchLabel" class="visually-hidden">Stopwatch</h2>
+        <ul id="lapsList" class="laps-list" aria-live="polite"></ul>
+      </aside>
+    </main>
+
+    <footer class="footer">
+      <p class="note">Designed for clarity: large time, clear primary action, subtle hero image. Dark mode preference is saved.</p>
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
